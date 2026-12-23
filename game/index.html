@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cinderloop Kart</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="Cinderloop Kart racing canvas"></canvas>
+
+      <header id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-left">
+          <div class="badge pos-badge">
+            <span class="label">POS</span>
+            <span id="hud-pos" class="value">1st</span>
+            <span class="sub">/4</span>
+          </div>
+          <div class="badge">
+            <span class="label">LAP</span>
+            <span id="hud-lap" class="value">1</span>
+            <span class="sub">/3</span>
+          </div>
+          <div class="badge timer-badge">
+            <span class="label">TIME</span>
+            <span id="hud-time" class="value">00:00.0</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hud-banner" class="banner hidden">GO!</div>
+          <div id="hud-item" class="item-slot" title="Held item (Press E or Enter)">
+            <span class="item-label">ITEM</span>
+            <span id="hud-item-icon" class="item-icon">—</span>
+            <span id="hud-item-name" class="item-name">Empty</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="badge speed-badge">
+            <span class="label">SPEED</span>
+            <span id="hud-speed" class="value">0</span>
+            <span class="sub">km/h</span>
+          </div>
+          <div class="badge drift-badge">
+            <span class="label">DRIFT</span>
+            <div class="meter"><div id="hud-drift-fill" class="meter-fill"></div></div>
+          </div>
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle audio">SFX: ON</button>
+        </div>
+      </header>
+
+      <div id="hud-hint" class="hud-hint hidden">
+        <span><kbd>WASD</kbd>/<kbd>↑↓←→</kbd> Drive</span>
+        <span><kbd>Shift</kbd>/<kbd>Space</kbd> Drift</span>
+        <span><kbd>E</kbd>/<kbd>Enter</kbd> Item</span>
+        <span><kbd>R</kbd> Restart</span>
+        <span><kbd>M</kbd> Mute</span>
+      </div>
+
+      <section id="title-overlay" class="overlay">
+        <div class="panel">
+          <p class="eyebrow">CANYON GRAND PRIX</p>
+          <h1>CINDERLOOP KART</h1>
+          <p class="tagline">Drift corners for mini-turbos, cut the canyon shortcut with boosts, and cross the checkered gantry first.</p>
+          <div class="controls-grid">
+            <div><kbd>W</kbd>/<kbd>↑</kbd> Gas</div>
+            <div><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> Steer</div>
+            <div><kbd>Shift</kbd>/<kbd>Space</kbd> Drift</div>
+            <div><kbd>E</kbd>/<kbd>Enter</kbd> Use Item</div>
+          </div>
+          <button id="btn-start" class="primary-btn" type="button">START RACE</button>
+        </div>
+      </section>
+
+      <section id="finish-overlay" class="overlay hidden">
+        <div class="panel finish-panel">
+          <p class="eyebrow">RACE COMPLETE</p>
+          <h2 id="finish-title">1ST PLACE!</h2>
+          <p id="finish-time" class="finish-time">Final Time: 00:00.0</p>
+          <ol id="finish-standings" class="standings"></ol>
+          <button id="btn-restart" class="primary-btn" type="button">RACE AGAIN</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
